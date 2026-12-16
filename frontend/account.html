@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Dashboard Pelanggan — Premium Digital Store</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1020;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 20px max(5%, calc((100% - 1100px) / 2));
+      border-bottom: 1px solid #273449;
+    }
+    .brand { font-weight: 750; font-size: 1.05rem; }
+    .brand span { color: #9ca3ff; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .button {
+      padding: 10px 15px; border: 1px solid #39465f; border-radius: 10px;
+      color: #f8fafc; background: #172137;
+    }
+    .button-primary {
+      background: #6558e8; border-color: #6558e8;
+    }
+    main { width: min(100% - 32px, 1000px); margin: 40px auto; }
+    .welcome { margin-bottom: 28px; }
+    .eyebrow { color: #a5a2ff; font-size: .78rem; letter-spacing: .13em; }
+    h1 { margin: 10px 0; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .muted { color: #aab4c8; line-height: 1.6; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      min-width: 0; padding: 24px; border: 1px solid #273449;
+      border-radius: 18px; background: #111a2d;
+    }
+    .card h2 { margin-top: 0; font-size: 1.15rem; }
+    .profile-name { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+    .profile-email { overflow-wrap: anywhere; }
+    .message { padding: 12px; border-radius: 10px; background: #172137; }
+    .error { color: #fca5a5; }
+    .orders { margin-top: 18px; }
+    .order {
+      padding: 15px 0; border-top: 1px solid #273449;
+      display: flex; justify-content: space-between; gap: 15px;
+    }
+    .status { color: #fcd34d; font-size: .88rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) {
+      .topbar { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      main { margin-top: 28px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Premium<span>Digital</span> Store</a>
+    <div class="top-actions">
+      <a class="button" href="/">Kembali ke toko</a>
+      <button class="button button-primary" id="logout-button" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div class="eyebrow">AREA PELANGGAN</div>
+      <h1>Dashboard pelanggan</h1>
+      <p class="muted">Kelola informasi akun dan pantau pesanan kamu di satu tempat.</p>
+    </section>
+
+    <p id="page-message" class="message" role="status">Memeriksa sesi akun...</p>
+
+    <div id="dashboard-content" hidden>
+      <div class="grid">
+        <section class="card">
+          <h2>Profil pelanggan</h2>
+          <p class="muted">Nama lengkap</p>
+          <p class="profile-name" id="customer-name">-</p>
+          <p class="muted">Alamat email</p>
+          <p class="profile-email" id="customer-email">-</p>
+        </section>
+
+        <section class="card">
+          <h2>Informasi akun</h2>
+          <p class="muted">Akun pelanggan kamu aktif. Gunakan email terdaftar saat menghubungi layanan pelanggan.</p>
+          <a class="button button-primary" href="/#produk">Jelajahi produk</a>
+        </section>
+      </div>
+
+      <section class="card orders">
+        <h2>Riwayat pesanan</h2>
+        <p id="orders-message" class="muted">
+          Fitur riwayat pesanan sedang disiapkan.
+        </p>
+        <div id="orders-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/js/account.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Alembic environment and initial migration are included. For an empty development database, you can run `alembic upgrade head` from this backend directory. The app also calls `create_all()` as a convenience for first-run demos; later we should standardize on migrations for all schema changes.

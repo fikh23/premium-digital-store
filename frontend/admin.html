@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Premium Digital Store</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <script src="/static/js/admin.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PREMIUM DIGITAL STORE</p>
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Kelola pesanan dan pantau status transaksi.</p>
+      </div>
+      <button id="logoutButton" class="button secondary hidden" type="button">
+        Logout
+      </button>
+    </header>
+
+    <section id="loginPanel" class="panel login-panel">
+      <h2>Login Admin</h2>
+      <p class="muted">Masuk menggunakan akun administrator.</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username"
+               required maxlength="80">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required maxlength="256">
+
+        <button class="button primary" type="submit">Masuk</button>
+      </form>
+
+      <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboardPanel" class="hidden">
+      <div class="summary-grid">
+        <article class="panel summary-card">
+          <p class="muted">Total Pesanan</p>
+          <p id="totalOrders" class="summary-number">0</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="muted">Menunggu Pembayaran</p>
+          <p id="pendingOrders" class="summary-number">0</p>
+        </article>
+        <article class="panel summary-card">
+          <p class="muted">Pesanan Berstatus Paid</p>
+          <p id="paidOrders" class="summary-number">0</p>
+        </article>
+      </div>
+
+      <section class="panel orders-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Daftar Pesanan</h2>
+            <p class="muted">Pesanan terbaru ditampilkan terlebih dahulu.</p>
+          </div>
+          <button id="refreshButton" class="button secondary" type="button">
+            Muat Ulang
+          </button>
+        </div>
+
+        <p id="dashboardMessage" class="message"
+           role="status" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nomor Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Detail Produk</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr>
+                <td colspan="6">Silakan login untuk melihat pesanan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="productsPanel" class="panel products-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Kelola Produk</h2>
+            <p class="muted">Tambah, edit, cari, dan nonaktifkan produk tanpa menghapus datanya.</p>
+          </div>
+          <button id="addProductButton" class="button primary" type="button">
+            + Tambah Produk
+          </button>
+        </div>
+
+        <p id="productsMessage" class="message" role="status" aria-live="polite"></p>
+
+        <form id="productForm" class="product-form hidden">
+          <h3 id="productFormTitle">Tambah Produk</h3>
+          <input id="productId" type="hidden">
+
+          <div class="product-form-grid">
+            <div>
+              <label for="productName">Nama produk</label>
+              <input id="productName" name="name" required maxlength="120">
+            </div>
+            <div>
+              <label for="productPrice">Harga (Rupiah)</label>
+              <input id="productPrice" name="price" type="number" min="0" step="1" required>
+            </div>
+            <div>
+              <label for="productCategory">Kategori</label>
+              <input id="productCategory" name="category" required maxlength="60">
+            </div>
+            <div class="product-image-field">
+              <label for="productImage">Pilih gambar produk (opsional)</label>
+              <input
+                id="productImage"
+                name="imageFile"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              >
+              <p class="form-hint">Format JPEG, PNG, atau WebP. Maksimal 5 MB.</p>
+              <div id="productImagePreviewContainer" class="product-image-preview-container hidden">
+                <img id="productImagePreview" class="product-image-preview" alt="Pratinjau gambar produk">
+                <p id="productImagePreviewLabel" class="form-hint"></p>
+                <button id="removeProductImageButton" class="button secondary" type="button">
+                  Hapus gambar
+                </button>
+              </div>
+            </div>
+            <div class="product-description-field">
+              <label for="productDescription">Deskripsi</label>
+              <textarea id="productDescription" name="description"
+                        rows="4" maxlength="10000" required></textarea>
+            </div>
+          </div>
+
+          <div class="product-form-actions">
+            <button id="saveProductButton" class="button primary" type="submit">
+              Simpan Produk
+            </button>
+            <button id="cancelProductButton" class="button secondary" type="button">
+              Batal
+            </button>
+          </div>
+        </form>
+
+        <div class="product-search">
+          <label for="productSearch">Cari produk</label>
+          <input id="productSearch" type="search"
+                 placeholder="Cari nama, kategori, atau deskripsi...">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody">
+              <tr><td colspan="5">Silakan login untuk melihat produk.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Premium Digital Store · Panel administrator</p>
+    </footer>
+  </main>
+</body>
+</html>
