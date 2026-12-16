@@ -1,7 +1,5 @@
 # Premium Digital Store — starter project
 
-Starter MVP untuk marketplace lisensi software dan produk digital yang memiliki hak distribusi. Brand masih placeholder dan bisa diganti setelah nama final dipilih.
-
 ## Teknologi
 - Frontend: HTML, CSS, JavaScript
 - Backend: FastAPI
